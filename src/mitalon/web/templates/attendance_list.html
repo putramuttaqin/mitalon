@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Daftar Absensi · MITALON{% endblock %}
+{% block content %}
+<main class="attendance-page">
+  <header class="attendance-heading">
+    <div class="eyebrow">MONITORING KEHADIRAN</div>
+    <h1>Daftar Absensi Pegawai</h1>
+    <p>Dokumentasi kehadiran pegawai hari ini.</p>
+  </header>
+
+  <div class="attendance-toolbar">
+    <label class="attendance-search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" id="searchInput" placeholder="Cari nama pegawai..." aria-label="Cari nama pegawai" autocomplete="off">
+      <button type="button" id="clearSearch" aria-label="Hapus pencarian" class="clear-search" hidden>×</button>
+    </label>
+    <span class="attendance-count" id="attendanceCount">{{ attendees|length }} pegawai tercatat</span>
+  </div>
+
+  <div class="attendance-layout">
+    <section class="records-grid" id="recordsGrid" aria-label="Daftar foto absensi">
+      {% for attendee in attendees %}
+      <button type="button" class="record-card peserta" data-index="{{ loop.index0 }}"
+              data-name="{{ attendee.name|e }}"
+              data-photo="{{ url_for('uploaded_file', filename=attendee.image) }}"
+              aria-label="Lihat foto {{ attendee.name }}">
+        <span class="record-photo-wrap">
+          <img class="record-photo" src="{{ url_for('uploaded_file', filename=attendee.image) }}" alt="Foto {{ attendee.name }}" loading="lazy">
+        </span>
+        <span class="record-name attendee-name">{{ attendee.name }}</span>
+      </button>
+      {% else %}
+      <div class="empty-state" id="emptyState"><span>▤</span><strong>Belum ada presensi</strong><p>Data kehadiran hari ini akan tampil di halaman ini.</p></div>
+      {% endfor %}
+      <div class="empty-state search-empty" id="searchEmpty" hidden><span>⌕</span><strong>Tidak ada nama yang cocok</strong><p>Coba kata kunci pencarian lainnya.</p></div>
+    </section>
+
+    <aside class="photo-detail-panel" id="photoDetailPanel" aria-live="polite">
+      <div class="detail-placeholder">
+        <span class="placeholder-icon">▧</span>
+        <strong>Pratinjau Foto</strong>
+        <p>Pilih salah satu foto pegawai untuk melihat pratinjau.</p>
+      </div>
+      <div class="detail-photo-content" id="detailPhotoContent" hidden>
+        <div class="detail-panel-heading"><strong>Foto Absensi</strong><span id="detailCounter"></span></div>
+        <img id="detailPhoto" alt="Pratinjau foto absensi">
+        <div class="detail-person-name" id="detailName"></div>
+        <div class="detail-navigation">
+          <button type="button" id="detailPrevious" aria-label="Foto sebelumnya">‹</button>
+          <button type="button" id="detailNext" aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="photo-modal" id="photoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pratinjau foto absensi">
+  <button type="button" class="modal-close" id="modalClose" aria-label="Tutup pratinjau">×</button>
+  <div class="modal-counter" id="modalCounter"></div>
+  <button type="button" class="modal-nav modal-prev" id="modalPrevious" aria-label="Foto sebelumnya">‹</button>
+  <figure class="modal-figure">
+    <img id="modalPhoto" alt="Foto absensi pegawai">
+    <figcaption id="modalName"></figcaption>
+  </figure>
+  <button type="button" class="modal-nav modal-next" id="modalNext" aria-label="Foto berikutnya">›</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/attendance_filter.js') }}" defer></script>
+{% endblock %}

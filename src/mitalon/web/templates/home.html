@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}MITALON · Beranda{% endblock %}{% block content %}
+<main class="home-page"><section class="home-hero"><div class="hero-mark"><img src="{{ url_for('static', filename='images/mitalon-mark.png') }}" alt="MITALON"></div><div class="eyebrow">SISTEM DOKUMENTASI DIGITAL</div><h1>MITALON</h1><p>Presensi pegawai dan dokumentasi perjalanan dinas<br>berbasis foto, waktu, dan lokasi.</p></section>
+<section class="feature-grid">
+<a class="feature-card" href="/absen"><span class="feature-symbol">◎</span><span class="feature-kicker">KEHADIRAN</span><strong>Presensi Pegawai</strong><small>Catat kehadiran dengan foto dan identitas pegawai.</small><span class="feature-link">Buka fitur <b>↗</b></span></a>
+<a class="feature-card" href="/dinasluar"><span class="feature-symbol">⌖</span><span class="feature-kicker">DOKUMENTASI</span><strong>Perjalanan Dinas</strong><small>Dokumentasikan kegiatan dengan watermark waktu dan lokasi.</small><span class="feature-link">Buka fitur <b>↗</b></span></a>
+<a class="feature-card" href="/list_absen"><span class="feature-symbol">▤</span><span class="feature-kicker">MONITORING</span><strong>Daftar Kehadiran</strong><small>Lihat rekap presensi pegawai pada hari ini.</small><span class="feature-link">Buka fitur <b>↗</b></span></a>
+</section><footer class="site-footer">KANTOR WILAYAH KEMENTERIAN HUKUM ACEH <span>•</span> MITALON</footer></main>{% endblock %}

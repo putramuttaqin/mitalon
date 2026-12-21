@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · MITALON{% endblock %}
+{% block body_class %}camera-mode{% endblock %}
+{% block content %}
+<main class="capture-page" data-mode="{{ mode }}" data-upload-url="{{ upload_url }}">
+  <section class="capture-shell" aria-label="Kamera Mitalon">
+    <div class="camera-stage" aria-label="Pratinjau kamera">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="canvas" class="is-hidden"></canvas>
+
+      <div class="camera-topline">
+        <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="cameraNav" aria-label="Buka menu navigasi">
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="camera-title"><strong>{{ page_title }}</strong><span>KANWIL KEMENTERIAN HUKUM ACEH</span></div>
+      </div>
+
+      <nav id="cameraNav" class="camera-nav is-hidden" aria-label="Navigasi utama">
+        <div class="camera-nav-brand">
+          <img src="{{ url_for('static', filename='images/ministry-watermark.png') }}" alt="">
+          <span><strong>MITALON</strong><small>KANWIL KEMENTERIAN HUKUM ACEH</small></span>
+        </div>
+        <a href="/" class="camera-nav-link">Beranda</a>
+        <a href="/absen" class="camera-nav-link {% if mode == 'attendance' %}active{% endif %}">Presensi Pegawai</a>
+        <a href="/dinasluar" class="camera-nav-link {% if mode == 'travel' %}active{% endif %}">Perjalanan Dinas</a>
+        <a href="/list_absen" class="camera-nav-link">Daftar Kehadiran</a>
+      </nav>
+
+      {% if mode == 'attendance' %}
+      <section class="employee-picker" aria-label="Pilih pegawai">
+        <label for="nama">NAMA PEGAWAI</label>
+        <input id="nama" list="pegawai-options" autocomplete="off" placeholder="Pilih atau ketik nama pegawai" required>
+        <datalist id="pegawai-options"></datalist>
+      </section>
+      {% endif %}
+
+      <div id="live-watermark" class="live-watermark">
+        <div class="watermark-institution"><span class="wm-emblem">✦</span><span><strong>KEMENTERIAN HUKUM</strong><small>KANWIL ACEH</small></span></div>
+        <div class="watermark-address"><span class="wm-label">LOKASI</span><strong id="alamat">Mencari lokasi…</strong></div>
+        <div class="watermark-bottom"><strong id="watermark-name">{% if mode == 'attendance' %}Nama Pegawai{% else %}DOKUMENTASI PERJALANAN DINAS{% endif %}</strong><span id="live-time">--</span></div>
+      </div>
+
+      <div id="camera-hint" class="camera-hint"><span class="status-dot"></span><span id="camera-status">Menyiapkan kamera…</span></div>
+      <div id="preview-badge" class="preview-badge is-hidden">PRATINJAU FOTO</div>
+      <div id="shutter-flash" class="shutter-flash is-hidden" aria-hidden="true"></div>
+
+      <div class="camera-toolbar" id="camera-controls">
+        <button type="button" class="tool-button" id="galeriBtn" aria-label="Pilih foto dari galeri"><span class="tool-icon gallery-icon">▧</span><span>Galeri</span></button>
+        <button type="button" class="shutter-button" id="ambilFoto" aria-label="Ambil foto"><span></span></button>
+        <button type="button" class="tool-button" id="toggleCamera" aria-label="Ganti kamera"><span class="tool-icon">↻</span><span>Balik kamera</span></button>
+      </div>
+
+      <div id="fotoActions" class="photo-actions is-hidden">
+        <button type="button" class="button button-outline" id="fotoUlang">Ambil Ulang</button>
+        <button type="button" class="button button-primary" id="uploadFoto">{% if mode == 'attendance' %}Kirim Kehadiran{% else %}Simpan Dokumentasi{% endif %}</button>
+        {% if mode == 'travel' %}<button type="button" class="button button-quiet" id="downloadFoto">Unduh</button>{% endif %}
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </section>
+</main>
+<div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+<div id="loadingPopup" class="busy-overlay is-hidden" aria-live="polite"><div class="busy-card"><span class="spinner"></span><strong>Mengunggah foto…</strong><small>Mohon tunggu, jangan tutup halaman.</small></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}?v=3"></script>
+{% endblock %}
